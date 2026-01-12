@@ -2,7 +2,7 @@ import userRouter from "./users.js";
 import fileRouter from "./files.js";
 
 
-export {
+export default {
     userRouter,
     fileRouter
 }
