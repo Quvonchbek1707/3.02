@@ -1,13 +1,15 @@
-import { validation } from "../utils/validation.js";
-import { BadRequestError, InternalServerError} from "../utils/error.js";
-
+import validations  from "../utils/validation.js";
 
 class UserMiddleware {
     register = (req, res, next) => {
         try {
-            const error = validation.registerSchema.validate(req.body);
+            const { error } = validations.registerSchema.validate(req.body);
             if (error){
-                throw new BadRequestError(400, error.details[0].message)
+                console.log('Validation error:', error.details[0].message);
+                return res.status(400).json({
+                    status: 400,
+                    message:"Bad request"
+                });
             }
             next();
         }catch (error) {
@@ -16,31 +18,13 @@ class UserMiddleware {
     }
     login = (req, res, next) => {
         try {
-            const error = validation.loginSchema.validate(req.body);
+            const { error } = validations.loginSchema.validate(req.body);
             if (error){
-                throw new BadRequestError(400, error.details[0].message)
-            }
-            next();
-        }catch (error) {
-            next(error)
-        }
-    }
-    files = (req, res, next) => {
-        try {
-            const error = validation.fileSchema.validate(req.body);
-            if (error){
-                throw new BadRequestError(400, error.details[0].message)
-            }
-            next();
-        }catch (error) {
-            next(error)
-        }
-    }  
-    title = (req, res, next) => {
-        try {
-            const error = validation.titleSchema.validate(req.body);
-            if (error){
-                throw new BadRequestError(400, error.details[0].message)
+                console.log('Validation error:', error.details[0].message);
+                return res.status(400).json({
+                    status: 400,
+                    message:"Bad request"
+                });
             }
             next();
         }catch (error) {

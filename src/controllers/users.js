@@ -1,8 +1,10 @@
+import userServices from "../services/users.js"
+
 class UserController{
 
     async register(req, res, next){
         try{
-            const data =  await userServices.register(req.body, next)
+            const data =  await userServices.register(req.body)
             if(data){
                 return res.status(data.status).json(data);
             }
@@ -13,18 +15,7 @@ class UserController{
 
     async login(req, res, next){
         try{
-            const data =  await userServices.login(req.body, next)
-            if(data){
-                return res.status(data.status).json(data);
-            }
-        }catch (error){
-            next(error)
-        }
-    }
-
-    async login(req, res, next){
-        try{
-            const data =  await userServices.login(req.body, next)
+            const data =  await userServices.login(req.body)
             if(data){
                 return res.status(data.status).json(data);
             }
@@ -35,7 +26,7 @@ class UserController{
 
     async getAllUsers(req, res, next){
         try {
-            const data = await userServices.getAllUsers(req, next)
+            const data = await userServices.getAllUsers()
             if(data){
                 return res.status(200).json(data)
             }
@@ -43,10 +34,10 @@ class UserController{
             next(error)
         }
     }
-    
+
     async getOneUser(req, res, next){
         try {
-            const data = await userServices.getAllUsers(req, next)
+            const data = await userServices.getOneUser(req.params.id)
             if(data){
                 return res.status(200).json(data)
             }
